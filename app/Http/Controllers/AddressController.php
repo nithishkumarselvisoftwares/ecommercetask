@@ -23,9 +23,12 @@ class AddressController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create(): View
+    public function create(Request $request): View
     {
-        return view('profile.addresses.form', ['address' => new Address()]);
+        return view('profile.addresses.form', [
+            'address' => new Address,
+            'returnTo' => $this->returnTo($request),
+        ]);
     }
 
     /**
@@ -36,7 +39,7 @@ class AddressController extends Controller
         $request->user()->addresses()->create($request->validated());
 
         return redirect()
-            ->route('home')
+            ->route($this->returnRoute($request))
             ->with('success', 'Delivery address saved successfully.');
     }
 
@@ -55,7 +58,10 @@ class AddressController extends Controller
     {
         $this->ensureOwner($request, $address);
 
-        return view('profile.addresses.form', ['address' => $address]);
+        return view('profile.addresses.form', [
+            'address' => $address,
+            'returnTo' => $this->returnTo($request),
+        ]);
     }
 
     /**
@@ -64,10 +70,15 @@ class AddressController extends Controller
     public function update(StoreAddressRequest $request, Address $address): RedirectResponse
     {
         $this->ensureOwner($request, $address);
-        $address->update($request->validated());
+        if ($address->orders()->exists()) {
+            $request->user()->addresses()->create($request->validated());
+            $address->delete();
+        } else {
+            $address->update($request->validated());
+        }
 
         return redirect()
-            ->route('profile.addresses.index')
+            ->route($this->returnRoute($request))
             ->with('success', 'Address updated successfully.');
     }
 
@@ -94,5 +105,17 @@ class AddressController extends Controller
     private function ensureOwner(Request $request, Address $address): void
     {
         abort_unless($address->user_id === $request->user()->getKey(), 403);
+    }
+
+    private function returnTo(Request $request): ?string
+    {
+        return $request->input('return_to') === 'checkout' ? 'checkout' : null;
+    }
+
+    private function returnRoute(Request $request): string
+    {
+        return $this->returnTo($request) === 'checkout'
+            ? 'checkout.index'
+            : 'profile.addresses.index';
     }
 }

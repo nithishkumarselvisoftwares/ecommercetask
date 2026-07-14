@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\Product;
+use App\Services\CategoryOrderService;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class CategoryController extends Controller
 {
@@ -34,9 +37,33 @@ class CategoryController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Category $category)
+    public function show(Category $category, CategoryOrderService $categoryOrder): View
     {
-        //
+        abort_unless($category->isActive(), 404);
+
+        $directDepth = substr_count($category->slug, '/') + 1;
+        $subcategories = $categoryOrder->sort(Category::query()
+            ->active()
+            ->where('slug', 'like', $category->slug.'/%')
+            ->get())
+            ->filter(fn (Category $child) => substr_count($child->slug, '/') === $directDepth)
+            ->values();
+
+        $categoryIds = Category::query()
+            ->active()
+            ->where(fn ($query) => $query
+                ->whereKey($category->getKey())
+                ->orWhere('slug', 'like', $category->slug.'/%'))
+            ->pluck('id');
+
+        $products = Product::query()
+            ->active()
+            ->whereIn('category_id', $categoryIds)
+            ->with(['category:id,name', 'images:id,product_id,image'])
+            ->latest()
+            ->paginate(12);
+
+        return view('categories.show', compact('category', 'subcategories', 'products'));
     }
 
     /**

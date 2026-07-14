@@ -40,7 +40,17 @@
 
                 <div>
                     <label for="phone_number" class="mb-2 block text-sm font-medium text-slate-700">Phone number</label>
-                    <input id="phone_number" name="phone_number" type="text" value="{{ old('phone_number') }}" class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20">
+                    <div class="grid gap-3 sm:grid-cols-[140px_1fr]">
+                        <select id="country_code" name="country_code" class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20">
+                            @foreach(['+1' => 'USA (+1)', '+44' => 'UK (+44)', '+91' => 'India (+91)', '+971' => 'UAE (+971)', '+234' => 'Nigeria (+234)'] as $code => $label)
+                                <option value="{{ $code }}" @selected(old('country_code', '+91') === $code)>{{ $label }}</option>
+                            @endforeach
+                        </select>
+                        @error('country_code')
+                            <p class="mt-2 text-sm text-rose-600">{{ $message }}</p>
+                        @enderror
+                        <input id="phone_number" name="phone_number" type="text" value="{{ old('phone_number') }}" placeholder="Enter phone number" class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20">
+                    </div>
                     @error('phone_number')
                         <p class="error-text mt-2 text-sm text-rose-600">{{ $message }}</p>
                     @enderror
@@ -48,7 +58,10 @@
 
                 <div>
                     <label for="password" class="mb-2 block text-sm font-medium text-slate-700">Password</label>
-                    <input id="password" name="password" type="password" class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20">
+                    <div class="relative">
+                        <input id="password" name="password" type="password" class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 pr-24 text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20">
+                        <button type="button" id="toggleRegisterPassword" class="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 hover:bg-emerald-100">Show</button>
+                    </div>
                     @error('password')
                         <p class="error-text mt-2 text-sm text-rose-600">{{ $message }}</p>
                     @enderror
@@ -75,6 +88,13 @@
 
 <script>
 $(function () {
+    $('#toggleRegisterPassword').on('click', function () {
+        const input = $('#password');
+        const currentType = input.attr('type');
+        input.attr('type', currentType === 'password' ? 'text' : 'password');
+        $(this).text(currentType === 'password' ? 'Hide' : 'Show');
+    });
+
     $('#registerForm').on('submit', function () {
         $(this).find('button[type="submit"]').prop('disabled', true).text('Creating account...');
     });

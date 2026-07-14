@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Jobs\SendOrderWhatsAppNotification;
 use App\Models\Address;
 use App\Models\Order;
 use App\Models\OrderStatus;
@@ -31,6 +32,7 @@ class CheckoutService
                     throw ValidationException::withMessages(['cart' => ($product?->product_name ?? 'A product').' is unavailable or out of stock.']);
                 }
                 $subtotal += (float) $product->price * $item->quantity;
+                $product->load('images');
                 $item->setRelation('product', $product);
             }
 
@@ -55,6 +57,8 @@ class CheckoutService
                         'product_id' => $item->product->getKey(),
                         'product_name' => $item->product->product_name,
                         'product_sku' => $item->product->sku,
+                        'unit_price' => $item->product->price,
+                        'product_image' => $item->product->images->first()?->image,
                     ]);
                 }
                 $item->product->decrement('quantity', $item->quantity);
@@ -65,6 +69,7 @@ class CheckoutService
         }, 3);
 
         $user->notify(new OrderPlacedNotification($order));
+        SendOrderWhatsAppNotification::dispatch($order->getKey(), OrderStatus::STATUS_PENDING)->afterCommit();
 
         return $order;
     }

@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 
@@ -13,11 +14,13 @@ class OtpService
         $otp = (string) random_int(100000, 999999);
         $expiresAt = now()->addMinutes(config('ecommerce.otp.expires_minutes'));
 
-        Cache::put($this->otpKey($user), [
-            'hash' => Hash::make($otp),
-            'attempts' => 0,
-            'expires_at' => $expiresAt->timestamp,
-        ], $expiresAt);
+        DB::table(config('auth.passwords.users.table'))->updateOrInsert(
+            ['email' => $user->email],
+            [
+                'token' => Hash::make($otp),
+                'created_at' => now(),
+            ],
+        );
 
         Cache::put(
             $this->cooldownKey($user),
@@ -30,29 +33,25 @@ class OtpService
 
     public function verify(User $user, string $otp): bool
     {
-        $payload = Cache::get($this->otpKey($user));
+        $row = DB::table(config('auth.passwords.users.table'))
+            ->where('email', $user->email)
+            ->first();
 
-        if (! is_array($payload) || ($payload['expires_at'] ?? 0) < now()->timestamp) {
-            Cache::forget($this->otpKey($user));
+        if (! $row || ! $row->created_at) {
+            return false;
+        }
+
+        if (now()->diffInMinutes($row->created_at) > config('auth.passwords.users.expire')) {
+            DB::table(config('auth.passwords.users.table'))->where('email', $user->email)->delete();
 
             return false;
         }
 
-        if (($payload['attempts'] ?? 0) >= config('ecommerce.otp.max_attempts')) {
+        if (! Hash::check($otp, $row->token)) {
             return false;
         }
 
-        if (! Hash::check($otp, $payload['hash'])) {
-            $payload['attempts']++;
-            Cache::put(
-                $this->otpKey($user),
-                $payload,
-                now()->addSeconds(max(1, $payload['expires_at'] - now()->timestamp)),
-            );
-
-            return false;
-        }
-
+        DB::table(config('auth.passwords.users.table'))->where('email', $user->email)->delete();
         $this->clear($user);
 
         return true;
@@ -65,17 +64,12 @@ class OtpService
 
     public function clear(User $user): void
     {
-        Cache::forget($this->otpKey($user));
+        DB::table(config('auth.passwords.users.table'))->where('email', $user->email)->delete();
         Cache::forget($this->cooldownKey($user));
-    }
-
-    private function otpKey(User $user): string
-    {
-        return 'registration-otp:'.$user->getKey();
     }
 
     private function cooldownKey(User $user): string
     {
-        return 'registration-otp-cooldown:'.$user->getKey();
+        return 'auth-otp-cooldown:'.$user->getKey();
     }
 }

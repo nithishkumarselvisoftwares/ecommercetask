@@ -19,10 +19,12 @@ class RegistrationSuccessfulNotification extends Notification implements ShouldQ
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject('Welcome to '.config('app.name'))
-            ->greeting('Welcome, '.$notifiable->name.'!')
-            ->line('Your email address has been verified successfully.')
-            ->line('Complete your delivery details to make checkout faster.')
-            ->action('Complete your profile', route('profile.complete'));
+            ->subject('Registration successful - '.config('app.name'))
+            ->greeting('Hello '.$notifiable->name.',')
+            ->line('Your account has been registered successfully.')
+            ->line('Your email address is now verified and your account is ready to use.')
+            ->line('Please complete your profile to make checkout and delivery faster.')
+            ->action('Complete your profile', route('profile.complete'))
+            ->line('Thanks for joining '.config('app.name').'.');
     }
 }

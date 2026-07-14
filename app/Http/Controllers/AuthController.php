@@ -25,7 +25,7 @@ class AuthController extends Controller
         return view('register');
     }
 
-    public function login(LoginRequest $request): RedirectResponse
+    public function login(LoginRequest $request, OtpService $otpService): RedirectResponse
     {
         $credentials = $request->only('email', 'password');
         $candidate = User::query()->where('email', $request->string('email'))->first();
@@ -33,7 +33,7 @@ class AuthController extends Controller
         if (
             ! $candidate?->isActive()
             || $candidate->isSuperAdmin()
-            || ! Auth::attempt($credentials, $request->boolean('remember'))
+            || ! Auth::validate($credentials)
         ) {
             return redirect()
                 ->route('login')
@@ -43,18 +43,14 @@ class AuthController extends Controller
                 ]);
         }
 
-        $request->session()->regenerate();
+        $request->session()->forget(['pending_verification_user_id', 'pending_verification_context']);
+        $request->session()->put('pending_login_user_id', $candidate->getKey());
 
-        $user = Auth::user();
-        if ($user) {
-            $user->forceFill(['last_login_at' => now()])->save();
-        }
+        $candidate->notify(new RegistrationOtpNotification($otpService->issue($candidate)));
 
-        if (! $user->hasCompleteProfile()) {
-            return redirect()->route('profile.complete');
-        }
-
-        return redirect()->intended(route('home'));
+        return redirect()
+            ->route('verification.otp.show')
+            ->with('success', 'We sent a login verification code to your email.');
     }
 
     public function register(RegisterRequest $request, OtpService $otpService): RedirectResponse
@@ -70,6 +66,7 @@ class AuthController extends Controller
         ]);
 
         $request->session()->put('pending_verification_user_id', $user->getKey());
+        $request->session()->put('pending_verification_context', 'registration');
         $user->notify(new RegistrationOtpNotification($otpService->issue($user)));
 
         return redirect()->route('verification.otp.show');

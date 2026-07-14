@@ -20,14 +20,18 @@ class LoginDetectedNotification extends Notification implements ShouldQueue
 
     public function toMail(object $notifiable): MailMessage
     {
-        return (new MailMessage)
-            ->subject('New login detected')
+        $mail = (new MailMessage)
+            ->subject('New sign-in from '.$this->details['device'])
             ->greeting('Hello '.$notifiable->name.',')
-            ->line('A successful login to your account was detected.')
+            ->line('A successful sign-in to your account was detected.')
             ->line('Time: '.$this->details['time'])
-            ->line('IP address: '.$this->details['ip'])
-            ->line('Location: '.$this->details['location'])
-            ->line('Browser/device: '.$this->details['device'])
-            ->line('If this was not you, change your password immediately and contact support.');
+            ->line('Device: '.$this->details['device'])
+            ->line('Approximate location: '.$this->details['location']);
+
+        if (! empty($this->details['maps_url'])) {
+            $mail->action('View on Google Maps', $this->details['maps_url']);
+        }
+
+        return $mail->line('If this was not you, change your password immediately and contact support.');
     }
 }

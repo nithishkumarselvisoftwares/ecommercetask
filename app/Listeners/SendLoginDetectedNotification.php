@@ -18,11 +18,12 @@ class SendLoginDetectedNotification
     {
         $ip = $this->request->ip() ?? 'Unavailable';
         $userAgent = $this->request->userAgent() ?: 'Unknown device';
+        $location = $this->locationService->locate($ip);
 
         $event->user->notify(new LoginDetectedNotification([
             'time' => now()->toDayDateTimeString(),
-            'ip' => $ip,
-            'location' => $this->locationService->locate($ip),
+            'location' => $location['label'],
+            'maps_url' => $location['maps_url'],
             'device' => mb_strimwidth($userAgent, 0, 180, '...'),
         ]));
     }

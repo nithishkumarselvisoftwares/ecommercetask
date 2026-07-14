@@ -4,45 +4,22 @@
 <main>
     <section class="relative overflow-hidden border-b border-slate-200 bg-white">
         <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(14,165,233,0.16),_transparent_35%),radial-gradient(circle_at_bottom_left,_rgba(16,185,129,0.12),_transparent_35%)]"></div>
-        <div class="relative mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:px-8">
-            <div>
-                <span class="inline-flex rounded-full border border-sky-200 bg-sky-50 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-sky-700">Welcome back</span>
-                <h1 class="mt-6 max-w-3xl text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+        <div class="relative mx-auto max-w-7xl px-4 py-6 sm:px-6 md:py-8 lg:px-8">
+            <div class="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden shadow-2xl shadow-slate-900/15">
+                <x-home-carousel :images="$carouselImages ?? collect()" />
+            </div>
+            <div class="mt-5 flex flex-wrap gap-3">
+                <a href="#products" class="rounded-2xl bg-sky-600 px-6 py-3 font-semibold text-white shadow-lg shadow-sky-600/20 transition hover:bg-sky-700">Browse products</a>
+                <a href="#account-overview" class="rounded-2xl border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-700 transition hover:bg-slate-100">View activity</a>
+            </div>
+            <div class="mt-6">
+                <span class="inline-flex rounded-full border border-sky-200 bg-sky-50 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-sky-700">Welcome back</span>
+                <h1 class="mt-3 max-w-3xl text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
                     Find something that feels made for you.
                 </h1>
-                <p class="mt-6 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
+                <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">
                     Hello, {{ auth()->user()->name }}. Explore the latest products and keep track of your shopping activity from one place.
                 </p>
-                <div class="mt-8 flex flex-wrap gap-3">
-                    <a href="#products" class="rounded-2xl bg-sky-600 px-6 py-3 font-semibold text-white shadow-lg shadow-sky-600/20 transition hover:bg-sky-700">Browse products</a>
-                    <a href="#account-overview" class="rounded-2xl border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-700 transition hover:bg-slate-100">View activity</a>
-                </div>
-            </div>
-
-            <div class="relative">
-                <div class="rounded-[2rem] border border-slate-200 bg-white/90 p-6 shadow-2xl shadow-slate-300/50 backdrop-blur sm:p-8">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <p class="text-sm font-medium text-slate-500">Your shopping space</p>
-                            <p class="mt-1 text-2xl font-bold text-slate-900">Ready when you are</p>
-                        </div>
-                        <span class="grid h-14 w-14 place-items-center rounded-2xl bg-emerald-100 text-emerald-700">
-                            <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13 5.4 5M7 13l-2 4h14M9 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" />
-                            </svg>
-                        </span>
-                    </div>
-                    <div class="mt-8 grid grid-cols-2 gap-4">
-                        <div class="rounded-2xl bg-sky-50 p-5">
-                            <p class="text-3xl font-bold text-sky-700">{{ $stats['products'] }}</p>
-                            <p class="mt-1 text-sm text-slate-600">Products available</p>
-                        </div>
-                        <div class="rounded-2xl bg-emerald-50 p-5">
-                            <p class="text-3xl font-bold text-emerald-700">{{ $stats['cart_items'] }}</p>
-                            <p class="mt-1 text-sm text-slate-600">Items in cart</p>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </section>
@@ -61,11 +38,39 @@
             </article>
             <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
                 <p class="text-sm font-medium text-slate-500">Account status</p>
-                <p class="mt-3 text-2xl font-bold capitalize text-emerald-700">{{ auth()->user()->account_status }}</p>
+                <p data-live-account-status class="mt-3 text-2xl font-bold capitalize text-emerald-700">{{ auth()->user()->account_status }}</p>
                 <p class="mt-2 text-sm text-slate-500">Member since {{ auth()->user()->created_at->format('M Y') }}</p>
             </article>
         </div>
     </section>
+
+    @if(($categories ?? collect())->isNotEmpty())
+        <section aria-labelledby="home-categories-title" class="border-y border-slate-200 bg-white py-8">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="flex items-end justify-between gap-4">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-[0.2em] text-sky-700">Shop by department</p>
+                        <h2 id="home-categories-title" class="mt-1 text-2xl font-bold text-slate-900">Categories</h2>
+                    </div>
+                    <span class="hidden text-xs font-medium text-slate-500 sm:block">Scroll sideways to explore</span>
+                </div>
+                <div class="mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 [scrollbar-width:thin] [scrollbar-color:#38bdf8_#e2e8f0]">
+                    @foreach($categories as $category)
+                        <a href="{{ route('categories.show', $category) }}" class="group w-32 shrink-0 snap-start text-center sm:w-40">
+                            <span class="block aspect-square overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-sky-100 to-emerald-50 shadow-sm transition group-hover:-translate-y-1 group-hover:shadow-lg">
+                                @if($category->public_image_url)
+                                    <img src="{{ $category->public_image_url }}" alt="{{ $category->name }}" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                                @else
+                                    <span class="grid h-full place-items-center text-sky-600"><svg class="h-12 w-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h6l2 2h8v10H4V7Z" /></svg></span>
+                                @endif
+                            </span>
+                            <span class="mt-3 block truncate text-sm font-bold text-slate-800 group-hover:text-sky-700">{{ $category->name }}</span>
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
 
     <section id="products" class="scroll-mt-24 bg-slate-100/70 py-16">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -90,7 +95,7 @@
             @else
                 <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($products as $product)
-                        <article class="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+                        <a href="{{ route('products.show', $product) }}" class="group block overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
                             <div class="aspect-[4/3] overflow-hidden bg-gradient-to-br from-sky-100 via-slate-50 to-emerald-100">
                                 @if ($product->images->first()?->image_url)
                                     <img src="{{ $product->images->first()->image_url }}" alt="{{ $product->product_name }}" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
@@ -109,11 +114,11 @@
                                 <div class="mt-5 flex items-center justify-between">
                                     <span class="text-2xl font-bold text-slate-900">₹{{ number_format((float) $product->price, 2) }}</span>
                                     <span class="rounded-full px-3 py-1 text-xs font-semibold {{ $product->isInStock() ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700' }}">
-                                        {{ $product->isInStock() ? 'In stock' : 'Out of stock' }}
+                                        {{  $product->isInStock() ? 'In stock' : 'Out of stock' }}
                                     </span>
                                 </div>
                             </div>
-                        </article>
+                        </a>
                     @endforeach
                 </div>
             @endif

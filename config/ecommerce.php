@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'customer_invitation' => [
+        'expires_minutes' => (int) env('CUSTOMER_INVITATION_EXPIRES_MINUTES', 60),
+    ],
     'otp' => [
         'expires_minutes' => (int) env('OTP_EXPIRES_MINUTES', 10),
         'resend_cooldown_seconds' => (int) env('OTP_RESEND_COOLDOWN_SECONDS', 60),

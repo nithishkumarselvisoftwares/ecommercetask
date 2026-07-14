@@ -25,7 +25,7 @@ class ProductController extends Controller
     }
     public function create(): View
     {
-        return view('admin.products.form', ['product' => new Product, 'categories' => Category::orderBy('name')->get()]);
+        return view('admin.products.form', ['product' => new Product, 'categories' => $this->subcategories()]);
     }
     public function store(StoreProductRequest $request, ProductImageService $images): RedirectResponse
     {
@@ -43,7 +43,7 @@ class ProductController extends Controller
     public function edit(Product $product): View
     {
         $product->load('images');
-        return view('admin.products.form', ['product' => $product, 'categories' => Category::orderBy('name')->get()]);
+        return view('admin.products.form', ['product' => $product, 'categories' => $this->subcategories()]);
     }
     public function update(UpdateProductRequest $request, Product $product, ProductImageService $images): RedirectResponse
     {
@@ -69,5 +69,13 @@ class ProductController extends Controller
         $images->deleteAll($product);
         $product->delete();
         return redirect()->route('admin.products.index')->with('success', 'Product deleted successfully.');
+    }
+
+    private function subcategories()
+    {
+        return Category::query()
+            ->where('slug', 'like', '%/%')
+            ->orderBy('slug')
+            ->get();
     }
 }

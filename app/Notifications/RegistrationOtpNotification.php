@@ -24,11 +24,12 @@ class RegistrationOtpNotification extends Notification implements ShouldQueue, S
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject(config('app.name').' email verification code')
+            ->subject('Verify your registration - '.config('app.name'))
             ->greeting('Hello '.$notifiable->name.',')
-            ->line('Use this one-time code to verify your email address:')
+            ->line('Thanks for registering with '.config('app.name').'.')
+            ->line('Use this one-time code to verify your email address and complete your sign-up:')
             ->line($this->otp)
             ->line('This code expires in '.config('ecommerce.otp.expires_minutes').' minutes.')
-            ->line('Never share this code. If you did not create this account, you can ignore this email.');
+            ->line('After verification, you can sign in and continue to your account.');
     }
 }

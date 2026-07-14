@@ -4,14 +4,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Super Admin Login · {{ config('app.name', 'Ecommerce') }}</title>
+    <title>Super Admin Login · {{ config('app.name') }}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('brand/favicon.svg') }}">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
+    <x-splash-screen />
     <main class="grid min-h-screen place-items-center bg-[radial-gradient(circle_at_top_left,_rgba(14,165,233,0.14),_transparent_35%),linear-gradient(135deg,#f8fafc,#e0f2fe)] px-4 py-12">
         <section class="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-2xl shadow-slate-300/50 sm:p-10">
-            <div class="grid h-14 w-14 place-items-center rounded-2xl bg-slate-900 text-xl font-bold text-white">A</div>
+            <x-brand-logo class="h-14 w-14 rounded-2xl bg-white object-contain shadow-sm" />
             <p class="mt-6 text-sm font-bold uppercase tracking-[0.2em] text-sky-700">Restricted access</p>
             <h1 class="mt-2 text-3xl font-bold">Super Admin login</h1>
             <p class="mt-2 text-sm leading-6 text-slate-500">Use an active Super Admin account to manage the store.</p>
@@ -39,6 +41,7 @@
             </form>
 
             <a href="{{ route('login') }}" class="mt-6 block text-center text-sm font-semibold text-sky-700">Customer login</a>
+            <a href="{{ route('admin.password.request') }}" class="mt-2 block text-center text-sm font-semibold text-slate-600 hover:text-slate-900">Forgot admin password?</a>
         </section>
     </main>
     <script>

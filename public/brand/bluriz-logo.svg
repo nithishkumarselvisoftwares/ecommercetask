@@ -1,0 +1,22 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g1" x1="120" y1="120" x2="392" y2="392" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F4C81"/>
+      <stop offset="0.5" stop-color="#1E8BC3"/>
+      <stop offset="1" stop-color="#38D3C8"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="160" y1="136" x2="340" y2="368" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B3C77"/>
+      <stop offset="1" stop-color="#0EA5E9"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="white"/>
+  <path d="M137 365C143 289 180 199 257 150C294 127 336 118 383 120C350 139 324 165 307 200C291 233 284 268 275 312C268 343 249 368 216 378C185 387 158 381 137 365Z" fill="url(#g1)"/>
+  <path d="M255 129C298 129 338 144 367 174C399 206 407 253 387 295C362 347 310 378 254 382C192 385 143 356 118 311C164 338 219 341 265 326C299 315 318 287 325 251C332 214 346 178 381 150C358 136 328 129 255 129Z" fill="url(#g2)" opacity="0.95"/>
+  <path d="M206 149L228 149L247 214H350L344 231H243L228 183L204 182C192 182 185 173 187 162C189 153 197 149 206 149Z" fill="#0B5AA0"/>
+  <circle cx="247" cy="246" r="12" fill="#0B5AA0"/>
+  <circle cx="287" cy="246" r="12" fill="#0B5AA0"/>
+  <path d="M190 349C214 368 248 378 284 378C319 378 352 367 379 349C347 363 314 369 281 366C251 363 221 357 190 349Z" fill="#123D77" opacity="0.9"/>
+  <text x="256" y="446" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="800" fill="#0B4F84" letter-spacing="4">BLURIZ</text>
+  <text x="256" y="490" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#1180B3" letter-spacing="4">COMMERCE</text>
+</svg>

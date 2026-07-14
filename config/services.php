@@ -1,6 +1,16 @@
 <?php
 
 return [
+    'whatsapp' => [
+        'enabled' => (bool) env('WHATSAPP_ENABLED', false),
+        'sender_number' => env('WHATSAPP_SENDER_NUMBER'),
+        'phone_number_id' => env('WHATSAPP_PHONE_NUMBER_ID'),
+        'access_token' => env('WHATSAPP_ACCESS_TOKEN'),
+        'graph_version' => env('WHATSAPP_GRAPH_VERSION', 'v23.0'),
+        'order_template' => env('WHATSAPP_ORDER_TEMPLATE', 'order_status_update'),
+        'template_language' => env('WHATSAPP_TEMPLATE_LANGUAGE', 'en_US'),
+        'template_has_image_header' => (bool) env('WHATSAPP_TEMPLATE_HAS_IMAGE_HEADER', false),
+    ],
 
     /*
     |--------------------------------------------------------------------------

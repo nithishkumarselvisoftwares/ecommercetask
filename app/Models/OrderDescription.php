@@ -15,17 +15,14 @@ class OrderDescription extends Model
         'product_id',
         'product_name',
         'product_sku',
-        'quantity',
         'unit_price',
-        'total_price',
+        'product_image',
     ];
 
     protected function casts(): array
     {
         return [
-            'quantity' => 'integer',
             'unit_price' => 'decimal:2',
-            'total_price' => 'decimal:2',
             'created_at' => 'datetime',
             'updated_at' => 'datetime',
         ];

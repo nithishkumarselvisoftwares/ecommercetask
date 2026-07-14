@@ -13,8 +13,8 @@
                 <p class="mt-2 text-sm leading-6 text-slate-600">{{ $address->full_address }}</p>
                 <p class="mt-2 text-sm text-slate-500">{{ $address->phone_number }}</p>
                 <div class="mt-5 flex gap-3">
-                    <a href="{{ route('profile.addresses.edit', $address) }}" class="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold">Edit</a>
-                    <form method="POST" action="{{ route('profile.addresses.destroy', $address) }}">@csrf @method('DELETE')<button class="rounded-xl border border-rose-200 px-4 py-2 text-sm font-semibold text-rose-700">Delete</button></form>
+                    <x-icon-action type="edit" color="sky" :href="route('profile.addresses.edit', $address)" label="Edit address" />
+                    <x-icon-action type="delete" color="rose" :method="route('profile.addresses.destroy', $address)" label="Delete address" />
                 </div>
             </article>
         @empty

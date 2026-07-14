@@ -34,6 +34,7 @@ class User extends Authenticatable implements MustVerifyEmailContract
         'profile_image',
         'email_verified_at',
         'last_login_at',
+        'marketing_unsubscribed_at',
     ];
 
     protected $hidden = [
@@ -46,37 +47,34 @@ class User extends Authenticatable implements MustVerifyEmailContract
         return [
             'email_verified_at' => 'datetime',
             'last_login_at' => 'datetime',
+            'marketing_unsubscribed_at' => 'datetime',
             'password' => 'hashed',
             'created_at' => 'datetime',
             'updated_at' => 'datetime',
             'deleted_at' => 'datetime',
+            'invitation_expires_at' => 'datetime',
         ];
     }
 
-   
     public function addresses(): HasMany
     {
         return $this->hasMany(Address::class);
     }
 
-  
     public function cart(): HasOne
     {
         return $this->hasOne(Cart::class);
     }
 
-   
     public function carts(): HasMany
     {
         return $this->hasMany(Cart::class);
     }
 
-
     public function cartItems(): HasMany
     {
         return $this->hasMany(CartItem::class);
     }
-
 
     public function orders(): HasMany
     {
@@ -88,7 +86,6 @@ class User extends Authenticatable implements MustVerifyEmailContract
         return $this->role === self::ROLE_SUPER_ADMIN;
     }
 
-
     public function isActive(): bool
     {
         return $this->account_status === self::STATUS_ACTIVE;
@@ -96,7 +93,9 @@ class User extends Authenticatable implements MustVerifyEmailContract
 
     public function hasCompleteProfile(): bool
     {
-        return $this->addresses()->exists();
+        return filled($this->name)
+            && filled($this->phone_number)
+            && $this->addresses()->exists();
     }
 
     public function getProfileImageUrlAttribute(): ?string

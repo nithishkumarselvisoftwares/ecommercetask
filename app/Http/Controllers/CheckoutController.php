@@ -15,7 +15,9 @@ class CheckoutController extends Controller
     public function index(Request $request): View|RedirectResponse
     {
         $items = $request->user()->cartItems()->with(['product.images'])->get();
-        if ($items->isEmpty()) return redirect()->route('cart.index')->withErrors(['cart' => 'Your cart is empty.']);
+        if ($items->isEmpty()) {
+            return redirect()->route('cart.index')->withErrors(['cart' => 'Your cart is empty.']);
+        }
 
         $subtotal = $items->sum(fn (CartItem $item) => $item->quantity * (float) ($item->product?->price ?? 0));
         $shipping = (float) config('ecommerce.shipping_charge');
@@ -36,6 +38,9 @@ class CheckoutController extends Controller
         $address = Address::query()->findOrFail($request->integer('address_id'));
         $order = $checkoutService->place($request->user(), $address);
 
-        return redirect()->route('orders.show', $order)->with('success', 'Your order was placed successfully.');
+        return redirect()
+            ->route('orders.show', $order)
+            ->with('success', 'Your order was placed successfully.')
+            ->with('order_placed', ['number' => $order->order_number]);
     }
 }

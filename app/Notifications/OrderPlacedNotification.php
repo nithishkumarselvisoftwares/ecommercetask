@@ -3,6 +3,7 @@
 namespace App\Notifications;
 
 use App\Models\Order;
+use App\Services\OrderEmailPresenter;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -14,24 +15,29 @@ class OrderPlacedNotification extends Notification implements ShouldQueue
 
     public function __construct(private readonly Order $order) {}
 
-    public function via(object $notifiable): array { return ['mail']; }
+    public function via(object $notifiable): array
+    {
+        return ['mail'];
+    }
 
     public function toMail(object $notifiable): MailMessage
     {
-        $products = $this->order->descriptions->groupBy('product_id')
-            ->map(fn ($rows) => $rows->first()->product_name.' x '.$rows->count())
-            ->implode(', ');
+        $this->order->loadMissing(['address', 'orderStatus', 'descriptions.product.images']);
 
-        return (new MailMessage)
-            ->subject('Order '.$this->order->order_number.' placed')
-            ->greeting('Thank you, '.$notifiable->name.'!')
-            ->line('Products: '.$products)
-            ->line('Subtotal: ₹'.number_format((float) $this->order->subtotal, 2))
-            ->line('Shipping: ₹'.number_format((float) $this->order->shipping_charges, 2))
-            ->line('Tax: ₹'.number_format((float) $this->order->tax_amount, 2))
-            ->line('Total: ₹'.number_format((float) $this->order->total_amount, 2))
-            ->line('Payment: COD / '.$this->order->payment_status)
-            ->line('Delivery address: '.$this->order->address->full_address)
-            ->action('View order', route('orders.show', $this->order));
+        $presenter = app(OrderEmailPresenter::class);
+        $products = $presenter->products($this->order);
+        $mail = (new MailMessage)
+            ->subject('Order '.$this->order->order_number.' placed successfully')
+            ->view('notifications.order-details', [
+                'customer' => $notifiable,
+                'order' => $this->order,
+                'products' => $products,
+                'headline' => 'Thank you for your order',
+                'previousStatus' => null,
+                'currentStatus' => $this->order->orderStatus?->status ?? 'pending',
+                'updatedAt' => $this->order->created_at ?? now(),
+            ]);
+
+        return $presenter->embedProductImages($mail, $products);
     }
 }

@@ -9,15 +9,15 @@
                 <h1 class="mt-4 text-4xl font-semibold leading-tight text-slate-900">Sign in to manage your store faster.</h1>
                 <p class="mt-4 max-w-md text-sm leading-6 text-slate-600">Access your orders, products, and customer data from one secure dashboard.</p>
             </div>
-            <div class="rounded-2xl border border-sky-200 bg-white/80 p-5 text-sm text-slate-600 shadow-sm">
-                Secure session-based login with database validation and custom error feedback.
+            <div class="rounded-2xl flex justify-center border-2 border-sky-200 bg-white/80 p-5 text-sm text-slate-600 shadow-sm">
+                <a href="{{ route('register') }}" class="font-medium text-sky-700 hover:text-sky-600">Create account</a>
             </div>
         </div>
 
         <div class="p-8 sm:p-10">
             <div class="mb-8">
                 <h2 class="text-3xl font-semibold text-slate-900">Login</h2>
-                <p class="mt-2 text-sm text-slate-500">Use your registered email and password.</p>
+                <p class="mt-2 text-sm text-slate-500">Use your registered email and password. We will send a one-time code before sign in completes.</p>
             </div>
 
             <form id="loginForm" method="POST" action="{{ route('login.store') }}" class="space-y-5">
@@ -43,8 +43,7 @@
 
                 <div class="flex items-center justify-between text-sm">
                     <label class="flex items-center gap-2 text-slate-600">
-                        <input type="checkbox" name="remember" class="rounded border-slate-300 bg-white text-sky-600 focus:ring-sky-500">
-                        Remember me
+                        
                     </label>
                     <a href="{{ route('register') }}" class="font-medium text-sky-700 hover:text-sky-600">Create account</a>
                 </div>
@@ -56,6 +55,12 @@
                 @endif
 
                 <button type="submit" class="w-full rounded-2xl bg-sky-600 px-4 py-3 font-semibold text-white shadow-lg shadow-sky-600/20 transition hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-60">Sign In</button>
+                <div class="flex items-center justify-between text-sm">
+                    <label class="flex items-center gap-2 text-slate-600">
+                        
+                    </label>
+                    <a href="{{ route('password.request') }}" class="font-medium text-sky-700 hover:text-sky-600">Forgot password?</a>
+                </div>
             </form>
         </div>
     </div>

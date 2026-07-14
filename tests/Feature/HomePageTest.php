@@ -2,7 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Models\Category;
 use App\Models\User;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Tests\TestCase;
 
 class HomePageTest extends TestCase
@@ -22,17 +24,52 @@ class HomePageTest extends TestCase
     public function test_authenticated_user_can_view_home_page_and_navbar(): void
     {
         $user = $this->makeUser();
+        $category = new Category(['name' => 'Electronics', 'slug' => 'electronics', 'status' => Category::STATUS_ACTIVE]);
+        $category->id = 10;
 
         $this->actingAs($user);
 
         $this->view('home', [
             'products' => collect(),
+            'categories' => collect([$category]),
+            'carouselImages' => collect([
+                ['type' => 'video', 'url' => asset('caressol_images/intro.mp4'), 'alt' => 'Introduction'],
+                ['type' => 'image', 'url' => asset('caressol_images/toys.png'), 'alt' => 'Toys'],
+                ['type' => 'video', 'url' => asset('caressol_images/orderstatus.mp4'), 'alt' => 'Order status'],
+            ]),
             'stats' => ['orders' => 0, 'cart_items' => 0, 'products' => 0],
         ])
             ->assertSee($user->name)
+            ->assertSee('Featured collections')
+            ->assertSee(asset('caressol_images/toys.png'), false)
+            ->assertSee(asset('caressol_images/intro.mp4'), false)
+            ->assertSee(asset('caressol_images/orderstatus.mp4'), false)
+            ->assertSee('muted autoplay playsinline', false)
+            ->assertSee('Next banner')
+            ->assertSee('Electronics')
+            ->assertSee(route('categories.show', $category), false)
             ->assertSee('Latest products')
             ->assertSee('Products are coming soon')
             ->assertSee(route('logout'), false);
+    }
+
+    public function test_category_page_displays_direct_subcategories(): void
+    {
+        $user = $this->makeUser();
+        $category = new Category(['name' => 'Electronics', 'slug' => 'electronics', 'status' => Category::STATUS_ACTIVE]);
+        $category->id = 10;
+        $subcategory = new Category(['name' => 'Mobiles', 'slug' => 'electronics/mobiles', 'status' => Category::STATUS_ACTIVE]);
+        $subcategory->id = 11;
+
+        $this->actingAs($user)
+            ->view('categories.show', [
+                'category' => $category,
+                'subcategories' => collect([$subcategory]),
+                'products' => new LengthAwarePaginator([], 0, 12),
+            ])
+            ->assertSee('Products in Electronics')
+            ->assertSee('Mobiles')
+            ->assertSee(route('categories.show', $subcategory), false);
     }
 
     public function test_dashboard_redirects_authenticated_user_to_home(): void

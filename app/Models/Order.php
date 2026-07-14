@@ -47,20 +47,17 @@ class Order extends Model
         ];
     }
 
-
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class)
             ->withTrashed();
     }
 
-
     public function address(): BelongsTo
     {
         return $this->belongsTo(Address::class)
             ->withTrashed();
     }
-
 
     public function orderStatus(): BelongsTo
     {
@@ -69,7 +66,6 @@ class Order extends Model
             'order_status_id'
         );
     }
-
 
     public function descriptions(): HasMany
     {
@@ -85,5 +81,11 @@ class Order extends Model
     {
         return $this->orderStatus?->status
             === OrderStatus::STATUS_CANCELLED;
+    }
+
+    public function canBeCancelledByCustomer(): bool
+    {
+        return $this->payment_status === self::PAYMENT_STATUS_UNPAID
+            && in_array($this->order_status_id, [OrderStatus::PENDING, OrderStatus::CONFIRMED], true);
     }
 }
