@@ -2,10 +2,12 @@
 
 namespace App\Mail;
 
+use App\Support\MailSender;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Attachment;
+use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
@@ -28,6 +30,7 @@ class welcomemail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
+            from: new Address(MailSender::address(), MailSender::name('welcome')),
             subject: 'Welcome To Bluriz Commerce',
             
         );

@@ -37,12 +37,6 @@ class HomeController extends Controller
             ->orderBy('name')
             ->get());
 
-        $stats = [
-            'orders' => $user->orders()->count(),
-            'cart_items' => (int) $user->cartItems()->sum('quantity'),
-            'products' => Product::query()->active()->count(),
-        ];
-
         $carouselDirectory = public_path('caressol_images');
         $carouselImages = collect(File::files($carouselDirectory))
             ->filter(fn ($file) => in_array(Str::lower($file->getExtension()), ['jpg', 'jpeg', 'png', 'webp'], true))
@@ -64,7 +58,6 @@ class HomeController extends Controller
             'products' => $products,
             'categories' => $categories,
             'carouselImages' => $carouselMedia,
-            'stats' => $stats,
         ]);
     }
 

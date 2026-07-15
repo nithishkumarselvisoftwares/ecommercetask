@@ -2,6 +2,7 @@
 
 namespace App\Notifications;
 
+use App\Support\MailSender;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -20,7 +21,7 @@ class LoginDetectedNotification extends Notification implements ShouldQueue
 
     public function toMail(object $notifiable): MailMessage
     {
-        $mail = (new MailMessage)
+        $mail = MailSender::message('security')
             ->subject('New sign-in from '.$this->details['device'])
             ->greeting('Hello '.$notifiable->name.',')
             ->line('A successful sign-in to your account was detected.')

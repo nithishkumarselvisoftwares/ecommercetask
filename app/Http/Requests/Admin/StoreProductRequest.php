@@ -25,6 +25,7 @@ class StoreProductRequest extends FormRequest
             'status' => ['required', Rule::in(['active', 'inactive'])],
             'images' => ['required', 'array', 'min:1', 'max:8'],
             'images.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'attachment' => ['nullable', 'file', 'mimes:pdf,doc,docx,xls,xlsx,csv,txt,zip', 'max:10240'],
         ];
     }
 

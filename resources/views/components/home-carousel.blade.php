@@ -2,7 +2,7 @@
 
 @if($images->isNotEmpty())
 <section id="homeCarousel" class="group relative w-full overflow-hidden bg-transparent" aria-roledescription="carousel" aria-label="Featured collections">
-    <div class="relative aspect-video w-full sm:aspect-[21/10]">
+    <div class="relative aspect-video w-full sm:aspect-[24/10] lg:aspect-[28/10]">
         @foreach($images as $image)
             <div class="home-carousel-slide absolute inset-0 transition-[opacity,transform] duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] {{ $loop->first ? 'z-10 scale-100 opacity-100' : 'pointer-events-none scale-[1.035] opacity-0' }}" data-index="{{ $loop->index }}" aria-hidden="{{ $loop->first ? 'false' : 'true' }}">
                 @if(($image['type'] ?? 'image') === 'video')

@@ -29,6 +29,8 @@ class UpdateProductRequest extends FormRequest
             'images.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'remove_images' => ['nullable', 'array'],
             'remove_images.*' => ['integer'],
+            'attachment' => ['nullable', 'file', 'mimes:pdf,doc,docx,xls,xlsx,csv,txt,zip', 'max:10240'],
+            'remove_attachment' => ['nullable', 'boolean'],
         ];
     }
 

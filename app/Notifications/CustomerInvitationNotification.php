@@ -2,6 +2,7 @@
 
 namespace App\Notifications;
 
+use App\Support\MailSender;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -20,7 +21,7 @@ class CustomerInvitationNotification extends Notification implements ShouldQueue
 
     public function toMail(object $notifiable): MailMessage
     {
-        return (new MailMessage)
+        return MailSender::message('accounts')
             ->subject('Activate your '.config('app.name').' account')
             ->greeting(filled($notifiable->name) ? 'Hello '.$notifiable->name.',' : 'Welcome to '.config('app.name').',')
             ->line('An administrator created a customer account for this email address.')

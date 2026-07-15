@@ -107,3 +107,19 @@ Implemented modules:
 - The Home welcome badge, heading, and greeting are positioned after the Browse products and View activity buttons.
 - The Home carousel spans the full viewport width edge to edge, while buttons and other content remain aligned to the centered page container.
 - The full-width carousel uses a slightly shorter 21:10 desktop frame while retaining 16:9 on mobile and uncropped contained media.
+- The full-width carousel now uses a shorter 24:10 desktop frame and 28:10 on large screens to reduce vertical height while keeping the media contained.
+- Login OTP now also marks the customer email as verified, so the cart and other verified routes do not bounce users back into OTP after sign-in.
+- Cart routes are no longer protected by the `verified` middleware, so logged-in customers can add items without being pushed to the sign-in verification page.
+- Cart items use AJAX-backed minus/plus controls with stock limits and live item/subtotal price updates; explicit update/remove buttons are hidden.
+- Admin uses a fixed viewport sidebar and an independently scrollable main content pane.
+- Broadcast emails render header image, brand logo, content, optional paired CTA, then footer image.
+- All email types share the authenticated From address but use type-specific sender display names; OTP subjects/names distinguish registration, sign-in, and password reset.
+- Active new-product notifications embed the primary image and show full name, SKU, category, price, stock, availability, description, and product link.
+- Admin-only active-product quantity edits queue detailed image emails: increases announce replenishment; decreases warn selling fast (or sold out). Checkout stock changes do not trigger them.
+- Admin-only active-product price decreases queue detailed image emails with old/new price, savings amount/percentage, and purchase CTA; increases stay silent.
+- Admin Products is grouped in saved hierarchy order as main-category panels, subcategory tables, then product rows; search removes empty branches.
+- Admin sidebar Products toggles a main/subcategory tree; links navigate to smooth-scroll anchors in the grouped Products page.
+- Admin product create/edit uses a professional responsive form with image/document drag-and-drop; optional private attachments support secure admin download, replacement, removal, and cleanup.
+- Product details show all images in an accessible swipe gallery; product emails use an email-safe embedded multi-image gallery with delivery-size limits.
+- `in-build-method.txt` inventories and explains project-used PHP, Laravel, Blade, browser, jQuery, migration, mail, queue, storage, and testing built-ins with spaced entries.
+- Home no longer shows the welcome introduction or account order/cart/status summary; its dead activity link and unused statistics queries were removed.

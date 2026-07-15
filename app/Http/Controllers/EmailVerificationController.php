@@ -44,8 +44,11 @@ class EmailVerificationController extends Controller
 
         $context = $this->context($request);
 
-        if ($context === 'registration' && ! $user->hasVerifiedEmail()) {
+        if (! $user->hasVerifiedEmail()) {
             $user->markEmailAsVerified();
+        }
+
+        if ($context === 'registration') {
             Auth::login($user);
             $request->session()->regenerate();
             $request->session()->forget(['pending_verification_user_id', 'pending_verification_context']);
@@ -82,7 +85,11 @@ class EmailVerificationController extends Controller
                 ->withErrors(['otp' => 'Please wait before requesting another code.']);
         }
 
-        $user->notify(new RegistrationOtpNotification($otpService->issue($user)));
+        $context = $this->context($request) === 'registration'
+            ? RegistrationOtpNotification::CONTEXT_REGISTRATION
+            : RegistrationOtpNotification::CONTEXT_SIGN_IN;
+
+        $user->notify(new RegistrationOtpNotification($otpService->issue($user), $context));
 
         return redirect()
             ->route('verification.otp.show')

@@ -2,6 +2,7 @@
 
 namespace App\Notifications;
 
+use App\Support\MailSender;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -34,17 +35,16 @@ class PromotionalBroadcastNotification extends Notification implements ShouldQue
     public function toMail(object $notifiable): MailMessage
     {
         $unsubscribeUrl = URL::signedRoute('marketing.unsubscribe', ['user' => $notifiable->getKey()]);
-        $mail = (new MailMessage)
+        $mail = MailSender::message('promotions')
             ->subject($this->subject)
-            ->greeting('Hello '.$notifiable->name.',')
-            ->markdown('notifications.promotional-broadcast', [
+            ->view('notifications.promotional-broadcast', [
                 'headline' => $this->headline,
                 'content' => $this->message,
                 'headerImageCid' => $this->imageExists($this->headerImagePath) ? 'broadcast-header@bluriz.local' : null,
                 'footerImageCid' => $this->imageExists($this->footerImagePath) ? 'broadcast-footer@bluriz.local' : null,
                 'buttonText' => $this->buttonText,
                 'buttonUrl' => $this->buttonUrl,
-                'notifiable' => $notifiable,
+                'customerName' => $notifiable->name,
                 'appName' => config('app.name'),
                 'unsubscribeUrl' => $unsubscribeUrl,
             ]);

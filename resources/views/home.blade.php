@@ -10,37 +10,7 @@
             </div>
             <div class="mt-5 flex flex-wrap gap-3">
                 <a href="#products" class="rounded-2xl bg-sky-600 px-6 py-3 font-semibold text-white shadow-lg shadow-sky-600/20 transition hover:bg-sky-700">Browse products</a>
-                <a href="#account-overview" class="rounded-2xl border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-700 transition hover:bg-slate-100">View activity</a>
             </div>
-            <div class="mt-6">
-                <span class="inline-flex rounded-full border border-sky-200 bg-sky-50 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-sky-700">Welcome back</span>
-                <h1 class="mt-3 max-w-3xl text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
-                    Find something that feels made for you.
-                </h1>
-                <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">
-                    Hello, {{ auth()->user()->name }}. Explore the latest products and keep track of your shopping activity from one place.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <section id="account-overview" class="mx-auto max-w-7xl scroll-mt-24 px-4 py-12 sm:px-6 lg:px-8">
-        <div class="grid gap-5 sm:grid-cols-3">
-            <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-                <p class="text-sm font-medium text-slate-500">Total orders</p>
-                <p class="mt-3 text-4xl font-bold text-slate-900">{{ $stats['orders'] }}</p>
-                <p class="mt-2 text-sm text-slate-500">Orders placed from this account</p>
-            </article>
-            <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-                <p class="text-sm font-medium text-slate-500">Cart quantity</p>
-                <p class="mt-3 text-4xl font-bold text-slate-900">{{ $stats['cart_items'] }}</p>
-                <p class="mt-2 text-sm text-slate-500">Items waiting in your cart</p>
-            </article>
-            <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-                <p class="text-sm font-medium text-slate-500">Account status</p>
-                <p data-live-account-status class="mt-3 text-2xl font-bold capitalize text-emerald-700">{{ auth()->user()->account_status }}</p>
-                <p class="mt-2 text-sm text-slate-500">Member since {{ auth()->user()->created_at->format('M Y') }}</p>
-            </article>
         </div>
     </section>
 

@@ -46,7 +46,10 @@ class AuthController extends Controller
         $request->session()->forget(['pending_verification_user_id', 'pending_verification_context']);
         $request->session()->put('pending_login_user_id', $candidate->getKey());
 
-        $candidate->notify(new RegistrationOtpNotification($otpService->issue($candidate)));
+        $candidate->notify(new RegistrationOtpNotification(
+            $otpService->issue($candidate),
+            RegistrationOtpNotification::CONTEXT_SIGN_IN,
+        ));
 
         return redirect()
             ->route('verification.otp.show')
@@ -67,7 +70,10 @@ class AuthController extends Controller
 
         $request->session()->put('pending_verification_user_id', $user->getKey());
         $request->session()->put('pending_verification_context', 'registration');
-        $user->notify(new RegistrationOtpNotification($otpService->issue($user)));
+        $user->notify(new RegistrationOtpNotification(
+            $otpService->issue($user),
+            RegistrationOtpNotification::CONTEXT_REGISTRATION,
+        ));
 
         return redirect()->route('verification.otp.show');
     }

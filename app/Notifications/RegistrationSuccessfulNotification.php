@@ -2,6 +2,7 @@
 
 namespace App\Notifications;
 
+use App\Support\MailSender;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -18,7 +19,7 @@ class RegistrationSuccessfulNotification extends Notification implements ShouldQ
 
     public function toMail(object $notifiable): MailMessage
     {
-        return (new MailMessage)
+        return MailSender::message('accounts')
             ->subject('Registration successful - '.config('app.name'))
             ->greeting('Hello '.$notifiable->name.',')
             ->line('Your account has been registered successfully.')

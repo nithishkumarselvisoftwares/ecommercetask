@@ -2,6 +2,7 @@
 
 namespace App\Notifications;
 
+use App\Support\MailSender;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldBeEncrypted;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -23,7 +24,7 @@ class AdminPasswordResetNotification extends Notification implements ShouldQueue
 
     public function toMail(object $notifiable): MailMessage
     {
-        return (new MailMessage)
+        return MailSender::message('admin_security')
             ->subject('Admin password reset - '.config('app.name'))
             ->greeting('Hello '.$notifiable->name.',')
             ->line('Use this one-time code to reset your Super Admin password:')

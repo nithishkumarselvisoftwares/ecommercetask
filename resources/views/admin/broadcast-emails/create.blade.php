@@ -24,15 +24,15 @@
 
             <div class="grid gap-5 lg:grid-cols-2">
                 <label class="block rounded-2xl border border-dashed border-slate-300 p-4 transition hover:border-sky-400">
-                    <span class="mb-2 block text-sm font-semibold text-slate-700">Header image <span class="font-normal text-slate-500">(optional)</span></span>
-                    <input name="header_image" type="file" accept="image/jpeg,image/png,image/webp" data-image-input="header-preview" class="block w-full text-sm text-slate-600 file:mr-4 file:rounded-xl file:border-0 file:bg-sky-50 file:px-4 file:py-2.5 file:font-semibold file:text-sky-700 hover:file:bg-sky-100">
+                    <span class="mb-2 block text-sm font-semibold text-slate-700">Header image</span>
+                    <input name="header_image" type="file" accept="image/jpeg,image/png,image/webp" data-image-input="header-preview" required class="block w-full text-sm text-slate-600 file:mr-4 file:rounded-xl file:border-0 file:bg-sky-50 file:px-4 file:py-2.5 file:font-semibold file:text-sky-700 hover:file:bg-sky-100">
                     <span class="mt-2 block text-xs text-slate-500">JPG, PNG, or WebP. Maximum 5 MB and 2400 × 2400 px.</span>
                     <img id="header-preview" class="mt-4 hidden max-h-48 w-full rounded-xl object-cover" alt="Header image preview">
                     @error('header_image')<p class="mt-2 text-sm text-rose-600">{{ $message }}</p>@enderror
                 </label>
                 <label class="block rounded-2xl border border-dashed border-slate-300 p-4 transition hover:border-sky-400">
-                    <span class="mb-2 block text-sm font-semibold text-slate-700">Footer image <span class="font-normal text-slate-500">(optional)</span></span>
-                    <input name="footer_image" type="file" accept="image/jpeg,image/png,image/webp" data-image-input="footer-preview" class="block w-full text-sm text-slate-600 file:mr-4 file:rounded-xl file:border-0 file:bg-sky-50 file:px-4 file:py-2.5 file:font-semibold file:text-sky-700 hover:file:bg-sky-100">
+                    <span class="mb-2 block text-sm font-semibold text-slate-700">Footer image</span>
+                    <input name="footer_image" type="file" accept="image/jpeg,image/png,image/webp" data-image-input="footer-preview" required class="block w-full text-sm text-slate-600 file:mr-4 file:rounded-xl file:border-0 file:bg-sky-50 file:px-4 file:py-2.5 file:font-semibold file:text-sky-700 hover:file:bg-sky-100">
                     <span class="mt-2 block text-xs text-slate-500">JPG, PNG, or WebP. Maximum 5 MB and 2400 × 2400 px.</span>
                     <img id="footer-preview" class="mt-4 hidden max-h-48 w-full rounded-xl object-cover" alt="Footer image preview">
                     @error('footer_image')<p class="mt-2 text-sm text-rose-600">{{ $message }}</p>@enderror
@@ -47,12 +47,12 @@
 
             <div class="grid gap-5 lg:grid-cols-2">
                 <label class="block">
-                    <span class="mb-2 block text-sm font-semibold text-slate-700">Button text</span>
+                    <span class="mb-2 block text-sm font-semibold text-slate-700">Button text <span class="font-normal text-slate-500">(optional)</span></span>
                     <input name="button_text" value="{{ old('button_text') }}" class="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" placeholder="Shop now">
                     @error('button_text')<p class="mt-2 text-sm text-rose-600">{{ $message }}</p>@enderror
                 </label>
                 <label class="block">
-                    <span class="mb-2 block text-sm font-semibold text-slate-700">Button URL</span>
+                    <span class="mb-2 block text-sm font-semibold text-slate-700">Button URL <span class="font-normal text-slate-500">(required with button text)</span></span>
                     <input name="button_url" value="{{ old('button_url') }}" class="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" placeholder="https://example.com/sale">
                     @error('button_url')<p class="mt-2 text-sm text-rose-600">{{ $message }}</p>@enderror
                 </label>

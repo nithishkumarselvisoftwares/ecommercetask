@@ -115,4 +115,19 @@ return [
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Bluriz Commerce')),
     ],
 
+    'sender_names' => [
+        'accounts' => env('APP_NAME', 'Bluriz Commerce').' Accounts',
+        'verification' => env('APP_NAME', 'Bluriz Commerce').' Verification',
+        'sign_in' => env('APP_NAME', 'Bluriz Commerce').' Sign-In Verification',
+        'password_reset' => env('APP_NAME', 'Bluriz Commerce').' Password Reset',
+        'security' => env('APP_NAME', 'Bluriz Commerce').' Security',
+        'admin_security' => env('APP_NAME', 'Bluriz Commerce').' Admin Security',
+        'orders' => env('APP_NAME', 'Bluriz Commerce').' Orders',
+        'product_updates' => env('APP_NAME', 'Bluriz Commerce').' Product Updates',
+        'stock_updates' => env('APP_NAME', 'Bluriz Commerce').' Stock Updates',
+        'price_drops' => env('APP_NAME', 'Bluriz Commerce').' Price Drops',
+        'promotions' => env('APP_NAME', 'Bluriz Commerce').' Promotions',
+        'welcome' => env('APP_NAME', 'Bluriz Commerce').' Welcome',
+    ],
+
 ];

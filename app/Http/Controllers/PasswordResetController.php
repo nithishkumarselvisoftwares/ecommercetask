@@ -32,7 +32,10 @@ class PasswordResetController extends Controller
         $request->session()->put('password_reset_email', $user->email);
         $request->session()->put('password_reset_context', 'reset');
 
-        $user->notify(new RegistrationOtpNotification($otpService->issue($user)));
+        $user->notify(new RegistrationOtpNotification(
+            $otpService->issue($user),
+            RegistrationOtpNotification::CONTEXT_PASSWORD_RESET,
+        ));
 
         return redirect()
             ->route('password.reset.show')

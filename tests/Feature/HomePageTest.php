@@ -37,7 +37,6 @@ class HomePageTest extends TestCase
                 ['type' => 'image', 'url' => asset('caressol_images/toys.png'), 'alt' => 'Toys'],
                 ['type' => 'video', 'url' => asset('caressol_images/orderstatus.mp4'), 'alt' => 'Order status'],
             ]),
-            'stats' => ['orders' => 0, 'cart_items' => 0, 'products' => 0],
         ])
             ->assertSee($user->name)
             ->assertSee('Featured collections')

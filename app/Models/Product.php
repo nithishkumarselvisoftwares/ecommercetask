@@ -2,12 +2,12 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Eloquent\Builder;
 
 class Product extends Model
 {
@@ -23,6 +23,8 @@ class Product extends Model
         'slug',
         'sku',
         'description',
+        'attachment_path',
+        'attachment_name',
         'price',
         'quantity',
         'status',
@@ -38,7 +40,6 @@ class Product extends Model
             'deleted_at' => 'datetime',
         ];
     }
-
 
     public function category(): BelongsTo
     {

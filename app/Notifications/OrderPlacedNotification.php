@@ -4,6 +4,7 @@ namespace App\Notifications;
 
 use App\Models\Order;
 use App\Services\OrderEmailPresenter;
+use App\Support\MailSender;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -26,7 +27,7 @@ class OrderPlacedNotification extends Notification implements ShouldQueue
 
         $presenter = app(OrderEmailPresenter::class);
         $products = $presenter->products($this->order);
-        $mail = (new MailMessage)
+        $mail = MailSender::message('orders')
             ->subject('Order '.$this->order->order_number.' placed successfully')
             ->view('notifications.order-details', [
                 'customer' => $notifiable,

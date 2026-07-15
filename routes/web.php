@@ -85,22 +85,25 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::get('/profile/addresses/{address}/edit', [AddressController::class, 'edit'])->name('profile.addresses.edit');
         Route::put('/profile/addresses/{address}', [AddressController::class, 'update'])->name('profile.addresses.update');
         Route::delete('/profile/addresses/{address}', [AddressController::class, 'destroy'])->name('profile.addresses.destroy');
+    });
 
-        Route::middleware('profile.complete')->group(function () {
-            Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
-            Route::post('/cart', [CartController::class, 'store'])->name('cart.store');
-            Route::put('/cart/{cartItem}', [CartController::class, 'update'])->name('cart.update');
-            Route::delete('/cart/{cartItem}', [CartController::class, 'destroy'])->name('cart.destroy');
-            Route::delete('/cart', [CartController::class, 'clear'])->name('cart.clear');
-            Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
-            Route::post('/checkout', [CheckoutController::class, 'store'])->middleware('throttle:3,1')->name('checkout.store');
-            Route::get('/sync-state', [OrderController::class, 'syncState'])->name('sync.state');
-            Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
-            Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
-            Route::patch('/orders/{order}/cancel', [OrderController::class, 'cancel'])->middleware('throttle:3,1')->name('orders.cancel');
-            Route::get('/orders/{order}/receipt', [OrderController::class, 'receipt'])->name('orders.receipt.show');
-            Route::get('/orders/{order}/receipt/download', [OrderController::class, 'downloadReceipt'])->name('orders.receipt.download');
-        });
+    Route::middleware('profile.complete')->group(function () {
+        Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+        Route::post('/cart', [CartController::class, 'store'])->name('cart.store');
+        Route::put('/cart/{cartItem}', [CartController::class, 'update'])->name('cart.update');
+        Route::delete('/cart/{cartItem}', [CartController::class, 'destroy'])->name('cart.destroy');
+        Route::delete('/cart', [CartController::class, 'clear'])->name('cart.clear');
+    });
+
+    Route::middleware(['verified', 'profile.complete'])->group(function () {
+        Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
+        Route::post('/checkout', [CheckoutController::class, 'store'])->middleware('throttle:3,1')->name('checkout.store');
+        Route::get('/sync-state', [OrderController::class, 'syncState'])->name('sync.state');
+        Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
+        Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
+        Route::patch('/orders/{order}/cancel', [OrderController::class, 'cancel'])->middleware('throttle:3,1')->name('orders.cancel');
+        Route::get('/orders/{order}/receipt', [OrderController::class, 'receipt'])->name('orders.receipt.show');
+        Route::get('/orders/{order}/receipt/download', [OrderController::class, 'downloadReceipt'])->name('orders.receipt.download');
     });
 });
 
@@ -111,6 +114,7 @@ Route::prefix('admin')
         Route::get('/', AdminDashboardController::class)->name('dashboard');
         Route::post('categories/reorder', [AdminCategoryController::class, 'reorder'])->name('categories.reorder');
         Route::resource('categories', AdminCategoryController::class)->except('show');
+        Route::get('products/{product}/attachment', [AdminProductController::class, 'downloadAttachment'])->name('products.attachment.download');
         Route::resource('products', AdminProductController::class)->except('show');
         Route::resource('customers', AdminCustomerController::class);
         Route::get('broadcast-emails', [AdminBroadcastEmailController::class, 'create'])->name('broadcast-emails.create');
